@@ -30,7 +30,7 @@ App架构简化描述为类和它们之间通信，并在总结类分组时给�
 * Interface Segregation Principle (ISP)
 * Dependency Inversion Principle (DIP)
 
-这几个编程原则不再展开，要更深入了解，可自行Google搜索。
+这几个编程原则不再展开，要更深入了解，可自行Google搜索。这篇博文说的还可以[敏捷开发之原则 五大原则 SRP OCP LSP DIP ISP](https://blog.csdn.net/qq_16234613/article/details/54933742)
 
 接下来会先后介绍层级架构和Clean架构
 
