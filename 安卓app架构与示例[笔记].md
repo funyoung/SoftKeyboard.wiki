@@ -6,7 +6,9 @@
 1. Clean 架构[原文](https://medium.com/@asheshb/clean-architecture-android-app-architecture-by-example-part-4-5-360c792d3fa7)
 1. 示例[原文](https://medium.com/@asheshb/sample-app-android-app-architecture-by-example-part-5-5-a57ec04a93d9)
 
-这5篇文章的目标是想介绍开发安卓主流app主流的架构。首先简要介绍什么是架构？计算机和电子工业以IEEE的定义作为开发标准：
+这5篇文章的目标是想介绍开发安卓主流app主流的架构。
+
+首先简要介绍什么是架构？计算机和电子工业以IEEE的定义作为开发标准：
 ```
 The fundamental concepts or properties of a system in its environment embodied in its elements, relationships, and in the principles of its design and evolution. — IEEE
 ```
@@ -15,3 +17,21 @@ The fundamental concepts or properties of a system in its environment embodied i
 Architecture can be simply described as the placement of classes in an app and how they communicate. We draw an overview of roles and responsibilities of these classes while grouping them.
 ```
 App架构简化描述为类和它们之间通信，并在总结类分组时给它们赋予它们的职责与角色。说到架构时，只关心类的职责与角色，小心不要掉入类的实现细节的诱惑中。架构要看它的先决条件，它的优点好处，也要考虑它的成本代价。
+
+大型公司团队会有一堆专职的架构师，对大部分在小公司或自由开发者，一个好的架构要基本适用所有app，所以它的学习主要都是开发人员应该遵守的好的实践。App架构的要点就是应对app将来的变化，致力搞一个优雅地容纳这些变化的结构，好的架构就是帮助我们系统性地吸收掉这些变化。绝大部分编程原则都是基于分离/解耦把变化限制在最小的范围内。架构的代价主要出现在实现和维护的时候：1. 设计和架构本身要花时间精力，实现任何功能之前都要花时间和精力考虑它对架构的影响；2. 消耗团队全员的精力，每位成员都需要培训，需要对架构有感知；3.需要严明的纪律，一处不恰当的修改就可以把架构的完整性破坏掉。实现架构的额外代码对性能会有微小的影响，但性能不能作为绕开架构的的借口（除非特定场合）
+
+其次，编程原则S.O.L.I.D是Robot C. Martin在2000年提出的一套面向对象编程的原则。学习怎么用工具是一回事，学习用它来创建有品质的产品又是另一回事。我们的工具有Android Studio, Java/Kotlin, Graddle, Dagger, RxJava, 等等，它们只能帮助我们得出方案，至于方案最终的质量，并不是工具决定的。方案的质量需要经由编程原则的指导，编程原则指引我们用正确的方式做事。结合编程原则地使用工具可以帮助我们得到最佳的方案。所有编程原则的初衷都是关注点分离(Separation of concerns)，这聚焦于软件的某个方面，可以在函数/类或者更高层面应用。举个例子说，一个读取磁盘数据的类，是不应该关注怎么使用数据的。它就只管读和写数据，应用这些数据应该由其它类负责。
+
+我们需要这么做，需要分享关注点，究其原因就是易经里说的"惟易不易"，世界上惟一不变的就是变化，只要客户和用户在，app的变化早晚都会发生。所有的编程原则和我们采用的最佳实践都是为变化作准备。不是"变化"不好，而是变化常给app引入错误, 有bug潜入了或者app变得不稳定了。变化不可避免，能做的就是把它的影响范围限制到最小范围里。变化被限制在一个类甚至一个方法里，显然比布满整个app的范围要好多了。因此通过方法/类/模块来分解变化的影响范围。编程原则都直接或间接运用这样的分离。
+
+* Single Responsibility Principle (SRP)
+* Open/Closed Principle (OCP)
+* Liskov Substitution Principle (LSP)
+* Interface Segregation Principle (ISP)
+* Dependency Inversion Principle (DIP)
+
+这几个编程原则不再展开，要更深入了解，可自行Google搜索。
+
+接下来会先后介绍层级架构和Clean架构
+
+最后结合一个具体示例app进行阐述
