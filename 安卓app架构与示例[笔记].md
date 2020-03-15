@@ -24,6 +24,8 @@ App架构简化描述为类和它们之间通信，并在总结类分组时给�
 
 我们需要这么做，需要分享关注点，究其原因就是易经里说的"惟易不易"，世界上惟一不变的就是变化，只要客户和用户在，app的变化早晚都会发生。所有的编程原则和我们采用的最佳实践都是为变化作准备。不是"变化"不好，而是变化常给app引入错误, 有bug潜入了或者app变得不稳定了。变化不可避免，能做的就是把它的影响范围限制到最小范围里。变化被限制在一个类甚至一个方法里，显然比布满整个app的范围要好多了。因此通过方法/类/模块来分解变化的影响范围。编程原则都直接或间接运用这样的分离。
 
+这里有一篇专门介绍软件设计的关注点分离，不局限于安卓app开发。[Software Design - Separation Of Concerns - with examples](https://www.springboottutorial.com/software-design-seperation-of-concerns-with-examples)
+
 * Single Responsibility Principle (SRP)
 * Open/Closed Principle (OCP)
 * Liskov Substitution Principle (LSP)
