@@ -43,5 +43,22 @@ should have one concern and implement it well.
 深入理解编程原则运用在软件设计上的一个很好的研究对象是设计模式，例如，OCP原则，模板方法或者Strategy这两个设计模式都可实现。
 
 接下来会先后介绍层级架构和Clean架构
+```
+Software architecture is the art of drawing lines that I call boundaries — Robert C. Martin
+```
+Package包把相关的类组织在一起，表达一个接口。关注点分离是编程指导性原则，当我们把一组类放进一个package，意味着为它们引入一个组件Component，这一组类聚焦在同一个关注点上，就可以称这一组类为一个Layer，它们服务于同一个目标。称一个package里的类为一个Layer,那么可能会产生N层，一个app至少可以分3层：UI Layer, Domain Layer和Data Layer.
+
+Activity, fragment, adapter和其它与用户交互有关的类都属于UI Layer层. 业务逻辑，应用专有的代码都属于Domain Layer层。数据库相关的类以及其它系统服务都算作Data Layer层。
+
+分层的目的就是要为每个层划出边界，每一层都是和而且只和它邻近的层交互，而且是单向的。
+```
+UI --> Domain --> Data
+```
+UI层并不与Data层交互，这试图把变化的影响锁在某一层内或者某相邻的两层里，即便偶尔会有一些极其开放的层会跨层双向的，绝大部分情况下，我们都应该保持仅有单向的。这样最简单的架构模式使开始开发一个app的精力很少，这也是Google为什么推荐的架构[app架构指南](https://developer.android.com/jetpack/docs/guide)
+![The interaction diagram recommended by Google “Guide to app architecture”](https://miro.medium.com/max/1920/1*-yY0l4XD3kLcZz0rO1sfRA.png)
+
+接下来到Clean架构了，简单地说，架构是给类分组，然后为它们划定边界，管理它们穿越边界通信的方式。回顾前面说过的，好架构要让变化的影响范围最小化。一个办法就是最小化类的依赖，依赖越小，被修改的原因就越少，比如类B含有类A的对象实例，如果能把A的对象从类B中拿掉，这时就说B对 A没有了依赖，A无论有什么变化，类B都不受影响。
+
+然而，每个类都没有依赖又不可能的，因此就有了要依赖接口而不是具体实现类。这样有2个明显的好处，1. 形成合约并且只暴露必要的方法 2. 在接口背后的具体类可以替换。
 
 最后结合一个具体示例app进行阐述
