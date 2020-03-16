@@ -40,6 +40,8 @@ should have one concern and implement it well.
 
 这几个编程原则不再展开，要更深入了解，可自行Google搜索。这篇博文说的还可以[敏捷开发之原则 五大原则 SRP OCP LSP DIP ISP](https://blog.csdn.net/qq_16234613/article/details/54933742)
 
+深入理解编程原则运用在软件设计上的一个很好的研究对象是设计模式，例如，OCP原则，模板方法或者Strategy这两个设计模式都可实现。
+
 接下来会先后介绍层级架构和Clean架构
 
 最后结合一个具体示例app进行阐述
