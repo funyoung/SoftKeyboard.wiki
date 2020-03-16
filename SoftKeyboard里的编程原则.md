@@ -30,3 +30,8 @@ SoftKeyboard工具在xml文件里配置键盘布局信息，Keyboard类从xml里
 
 按照关注点分离原则和S.O.L.I.D原则，想要把变化影响范围限制，首先可以分层（java的package和Android Studio的module）都可以实现，层间依赖形成单向的，利用层与层之间的边界来隔断，限制变化只在它应该出现的层里。其次就是面向接口编程，Keyboard依赖于KeyboardProvider 接口加载键盘信息，而KeyboardXmlProvider实现接口。之后再加KeyboardIniProvider之类的实现OCP原则（对扩展开放）
 
+依赖倒置原则DIP
+高层级的类不能依赖低层级的类，Keyboard类是Domain层，而XmlResourceParser是Data层。Domain是应用逻辑相关，抽象层次更高，xml文件和它的Parser是平台服务框架，层次更低。因此Keyboard类不应该依赖xml，它们需要加接口阻断实现类的依赖。
+UI -use-> Domain <-use- Data
+KeyboardView(UI) -use-> Keyboard(Domain) -use-> KeyboardProvider(Domain, interface) <|-implement- XmlKeyboardProvider(Data, Adapter) -use-> XmlResourceParser(Data extension, 3rd lib)
+
