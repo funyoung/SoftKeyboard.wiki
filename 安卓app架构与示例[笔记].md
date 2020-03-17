@@ -38,7 +38,8 @@ should have one concern and implement it well.
 * Interface Segregation Principle (ISP)
 * Dependency Inversion Principle (DIP)
 
-这几个编程原则不再展开，要更深入了解，可自行Google搜索。这篇博文说的还可以[敏捷开发之原则 五大原则 SRP OCP LSP DIP ISP](https://blog.csdn.net/qq_16234613/article/details/54933742)
+这几个编程原则不再展开，要更深入了解，可自行Google搜索。这篇博文说的还可以[敏捷开发之原则 五大原则 SRP OCP LSP DIP ISP](https://blog.csdn.net/qq_16234613/article/details/54933742)前3个原则针对一个责任下的继承体系内的类而后2个原则是针对不同责任的类间关系。
+![五大原则速记](https://img-blog.csdn.net/20170208214814014?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvcXFfMTYyMzQ2MTM=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
 
 深入理解编程原则运用在软件设计上的一个很好的研究对象是设计模式，例如，OCP原则，模板方法或者Strategy这两个设计模式都可实现。
 
@@ -57,8 +58,21 @@ UI --> Domain --> Data
 UI层并不与Data层交互，这试图把变化的影响锁在某一层内或者某相邻的两层里，即便偶尔会有一些极其开放的层会跨层双向的，绝大部分情况下，我们都应该保持仅有单向的。这样最简单的架构模式使开始开发一个app的精力很少，这也是Google为什么推荐的架构[app架构指南](https://developer.android.com/jetpack/docs/guide)
 ![The interaction diagram recommended by Google “Guide to app architecture”](https://miro.medium.com/max/1920/1*-yY0l4XD3kLcZz0rO1sfRA.png)
 
+关于层级，越接近于应用的，抽象级别应该越高，而接近系统服务，第3方类库，平台框架，数据库，网络等等这些细节级别越低。高级别的类不应该直接依赖低级别的具体实现类，要遵循面向接口编程，由接口阻断变化穿透架构层，影响蔓延到不应该出现的层级里。
+
 接下来到Clean架构了，简单地说，架构是给类分组，然后为它们划定边界，管理它们穿越边界通信的方式。回顾前面说过的，好架构要让变化的影响范围最小化。一个办法就是最小化类的依赖，依赖越小，被修改的原因就越少，比如类B含有类A的对象实例，如果能把A的对象从类B中拿掉，这时就说B对 A没有了依赖，A无论有什么变化，类B都不受影响。
 
-然而，每个类都没有依赖又不可能的，因此就有了要依赖接口而不是具体实现类。这样有2个明显的好处，1. 形成合约并且只暴露必要的方法 2. 在接口背后的具体类可以替换。
+然而，每个类都没有依赖又不可能的，因此就有了要依赖接口而不是具体实现类。这样有2个明显的好处，1. 形成合约并且只暴露必要的方法 2. 在接口背后的具体类可以替换。架构中类跨越边界的依赖一定不要依赖具体实现类，而是依赖接口或抽象类。
+
+![The Clean Architecture](http://blog.cleancoder.com/uncle-bob/images/2012-08-13-the-clean-architecture/CleanArchitecture.jpg)
+
+Bob大叔是程序员中的老炮，他这个架构图对众多流行架构有着巨大影响。类所处的层级越高，它的依赖越少，越抽象，在图中越靠圆心。依赖由外向内，单向。这些类的通信遵循依赖倒置原则DIP.
+
+结合安卓工程的3层结构，UI和Data层中的类级别低，Domain层中类的级别低，它们的依赖关系应该是：UI -use-> Domain <-use- Data.
+UI层依赖Domain层的类向它操作输入或者取数据很直观，问题在于Domain层不依赖Data层的话，如何从Data层保存或读取数据？这就是DIP原则，依赖倒置。类似第2部分的例子，高层次的类不依赖低层次的类，它们都依赖于接口（高层次的类使用接口，低层次的类实现接口）
+![高层次的类不要直接依赖低层次的类](https://miro.medium.com/max/868/1*8PprF-9z2K7rc9_uc3cckA.png)
+
+分层的代价有时蛮讨厌的，比如UI层只与Domain层取数据（单向依赖相邻的层），而数据又是在Data层，Domain在这只是简单透传数据。但好处也在这里，每一层都有机会注入拦截器，按需求修改数据，这是对将来的变化是个甜头。
 
 最后结合一个具体示例app进行阐述
+给类分层有2种方式，一种是使用android studio的module，另一种是使用package包。前一种方式边界清晰，后一种更紧凑。（有些应用除了层级外还有另一个组件维度，每个组件里又有分层的需要，那就需要用package来分层，module来表示组件），package下还可以用子package给更细粒度的类分组。
